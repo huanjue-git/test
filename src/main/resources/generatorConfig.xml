@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+    <!-- 1. 引入外部配置文件（可选），可用 ${xxx} 引用其中的属性 -->
+<!--    <properties resource="generator.properties" />-->
+
+    <!-- 2. 数据库驱动路径（如果用 Maven 插件且已在 pom 中引入依赖，可省略） -->
+    <!-- <classPathEntry location="C:/Users/xxx/.m2/repository/mysql/mysql-connector-java/8.0.29/mysql-connector-java-8.0.29.jar" /> -->
+
+    <context id="MysqlContext" targetRuntime="MyBatis3Simple" defaultModelType="flat">
+        <!-- 数据库关键字转义符（MySQL 用反引号） -->
+        <property name="beginningDelimiter" value="`" />
+        <property name="endingDelimiter" value="`" />
+
+        <!-- 生成的 Java 文件编码 -->
+        <property name="javaFileEncoding" value="UTF-8" />
+
+        <!-- ========== 3. tk.mybatis 核心插件 ========== -->
+        <plugin type="tk.mybatis.mapper.generator.MapperPlugin">
+            <!-- 指定通用 Mapper 接口（继承后即可获得基础 CRUD 方法） -->
+            <property name="mappers" value="com.example.devtooltest.dao.MyMapper" />
+            <!-- 是否生成字段常量（如 User.Column.id） -->
+            <property name="generateColumnConsts" value="true" />
+            <!-- 是否生成 Swagger 注解 -->
+            <property name="swagger" value="true" />
+            <!-- 是否生成默认实例方法 -->
+            <property name="generateDefaultInstanceMethod" value="true" />
+            <!-- 是否生成 Lombok 注解（Data 表示 @Data，也可用 @Getter/@Setter） -->
+            <property name="lombok" value="Data" />
+        </plugin>
+
+        <!-- 可选插件：生成 Serializable 接口 -->
+        <plugin type="org.mybatis.generator.plugins.SerializablePlugin" />
+
+        <!-- 可选插件：生成 toString 方法 -->
+        <plugin type="org.mybatis.generator.plugins.ToStringPlugin" />
+
+        <!-- ========== 4. 注释生成器 ========== -->
+        <commentGenerator>
+            <!-- 是否去除所有自动生成的注释 -->
+            <property name="suppressAllComments" value="false" />
+            <!-- 是否不生成时间戳 -->
+            <property name="suppressDate" value="true" />
+            <!-- 是否添加数据库字段备注到实体类属性注释 -->
+            <property name="addRemarkComments" value="true" />
+        </commentGenerator>
+
+        <!-- ========== 5. 数据库连接配置 ========== -->
+        <jdbcConnection
+                driverClass="com.mysql.cj.jdbc.Driver"
+                connectionURL="jdbc:mysql://localhost:3306/mktg_act?useSSL=false&amp;serverTimezone=Asia/Shanghai"
+                userId="root"
+                password="123456">
+            <!-- 解决 MySQL 8.0 以上不生成指定数据库代码的问题 -->
+            <property name="nullCatalogMeansCurrent" value="true" />
+        </jdbcConnection>
+
+        <!-- ========== 6. Java类型解析器 ========== -->
+        <javaTypeResolver>
+            <!-- false：DECIMAL/NUMERIC 解析为 Integer；true：解析为 BigDecimal -->
+            <property name="forceBigDecimals" value="false" />
+        </javaTypeResolver>
+
+        <!-- ========== 7. 实体类（Model）生成配置 ========== -->
+        <javaModelGenerator
+                targetPackage="com.example.devtooltest.dao.entity"
+                targetProject="src/main/java">
+            <property name="enableSubPackages" value="true" />
+            <property name="trimStrings" value="true" />
+        </javaModelGenerator>
+
+        <!-- ========== 8. Mapper XML 生成配置 ========== -->
+        <sqlMapGenerator
+                targetPackage="mapper"
+                targetProject="src/main/resources">
+            <property name="enableSubPackages" value="true" />
+        </sqlMapGenerator>
+
+        <!-- ========== 9. Mapper 接口生成配置 ========== -->
+        <javaClientGenerator
+                type="XMLMAPPER"
+                targetPackage="com.example.devtooltest.dao.mapper"
+                targetProject="src/main/java">
+            <property name="enableSubPackages" value="true" />
+        </javaClientGenerator>
+
+        <!-- ========== 10. 指定要生成代码的数据表 ========== -->
+        <!-- 单表生成 -->
+        <table tableName="mktg_act" domainObjectName="MktgActPO" />
+
+        <!-- 带更多配置的生成示例 -->
+        <!--
+        <table tableName="product" domainObjectName="Product">
+            <generatedKey column="id" sqlStatement="JDBC" identity="true" />
+            <columnOverride column="description" jdbcType="VARCHAR" />
+            <ignoreColumn column="deleted" />
+        </table>
+        -->
+
+        <!-- 生成所有表（慎用，表多时生成较慢） -->
+        <!-- <table tableName="%" /> -->
+
+    </context>
+</generatorConfiguration>
