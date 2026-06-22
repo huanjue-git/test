@@ -16,17 +16,25 @@
 
 package com.example.devtooltest.demos.web;
 
+import com.example.devtooltest.dao.entity.MktgActPO;
+import com.example.devtooltest.dao.mapper.MktgActPOMapper;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.annotation.Resource;
+import java.util.List;
+
 /**
  * @author <a href="mailto:chenxilzx1@gmail.com">theonefx</a>
  */
 @Controller
 public class BasicController {
+
+    @Resource
+    private MktgActPOMapper mktgActPOMapper;
 
     // http://127.0.0.1:8080/hello?name=lisi
     @RequestMapping("/hello")
@@ -63,5 +71,11 @@ public class BasicController {
             , @RequestParam(name = "age", defaultValue = "12") Integer age, User user) {
         user.setName("zhangsan");
         user.setAge(18);
+    }
+
+    @RequestMapping("/mktg_act/list")
+    @ResponseBody
+    public List<MktgActPO> list() {
+        return mktgActPOMapper.selectAll();
     }
 }
